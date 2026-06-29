@@ -89,7 +89,7 @@ const projects = [
     type: "Projet perso",
     tags: ["Vue.js", "PokéAPI", "TypeScript", "Vite"],
     github: "https://github.com/SimonLejeune",
-    url: null,
+    url: "https://pokepedia.simonlejeune.fr",
   },
   {
     title: "simonlejeune.fr",
