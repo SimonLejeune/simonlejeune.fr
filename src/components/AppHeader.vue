@@ -1,11 +1,12 @@
 <template>
   <header :class="['header', { scrolled: isScrolled }]">
     <div class="header-inner container">
-      <a href="#hero" class="logo" @click.prevent="scrollTo('hero')">
+      <a href="#hero" class="logo" @click.prevent="scrollTo('hero')" aria-label="Simon Lejeune — Accueil">
+        <span class="logo-mark">SL</span>
         <span class="logo-name">Simon Lejeune</span>
       </a>
 
-      <nav class="nav-desktop">
+      <nav class="nav-desktop" aria-label="Navigation principale">
         <a
           v-for="item in navItems"
           :key="item.id"
@@ -18,20 +19,33 @@
       </nav>
 
       <div class="nav-actions">
-        <button class="btn-theme" @click="toggleTheme" :aria-label="isDark ? 'Passer en mode clair' : 'Passer en mode sombre'">
+        <button
+          class="btn-theme"
+          @click="toggleTheme"
+          :aria-label="isDark ? 'Passer en mode clair' : 'Passer en mode sombre'"
+        >
           <i :class="isDark ? 'pi pi-sun' : 'pi pi-moon'" />
         </button>
-        <a href="#contact" class="btn-contact" @click.prevent="scrollTo('contact')">
-          <i class="pi pi-envelope" />
+        <a
+          href="#contact"
+          class="btn-contact"
+          @click.prevent="scrollTo('contact')"
+        >
           <span>Contact</span>
+          <i class="pi pi-arrow-up-right" />
         </a>
-        <button class="burger" :class="{ open: menuOpen }" @click="menuOpen = !menuOpen" aria-label="Menu">
+        <button
+          class="burger"
+          :class="{ open: menuOpen }"
+          @click="menuOpen = !menuOpen"
+          aria-label="Menu"
+        >
           <span /><span /><span />
         </button>
       </div>
     </div>
 
-    <nav :class="['nav-mobile', { open: menuOpen }]">
+    <nav :class="['nav-mobile', { open: menuOpen }]" aria-label="Navigation mobile">
       <a
         v-for="item in navItems"
         :key="item.id"
@@ -39,6 +53,7 @@
         class="nav-mobile-link"
         @click.prevent="() => { scrollTo(item.id); menuOpen = false }"
       >
+        <span class="nav-mobile-num">0{{ navItems.indexOf(item) + 1 }}</span>
         {{ item.label }}
       </a>
     </nav>
@@ -95,14 +110,14 @@ onUnmounted(() => window.removeEventListener('scroll', onScroll))
   left: 0;
   right: 0;
   z-index: 100;
-  transition: background 0.3s ease, border-color 0.3s ease, backdrop-filter 0.3s ease;
+  transition: background 0.35s ease, border-color 0.35s ease;
   border-bottom: 1px solid transparent;
 }
 
 .header.scrolled {
   background: var(--bg-header);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
   border-bottom-color: var(--border-subtle);
 }
 
@@ -110,49 +125,87 @@ onUnmounted(() => window.removeEventListener('scroll', onScroll))
   display: flex;
   align-items: center;
   justify-content: space-between;
-  height: 72px;
+  height: 68px;
+  gap: 0.5rem;
 }
 
+/* ── Logo ── */
 .logo {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.6rem;
   text-decoration: none;
 }
 
+.logo-mark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  flex-shrink: 0;
+  transition: background 0.2s ease;
+}
+
+.logo:hover .logo-mark {
+  background: var(--accent-light);
+}
+
 .logo-name {
-  font-size: 1rem;
-  font-weight: 600;
+  font-size: 0.9rem;
+  font-weight: 500;
   color: var(--text-primary);
   letter-spacing: -0.01em;
 }
 
+/* ── Desktop nav ── */
 .nav-desktop {
   display: flex;
   align-items: center;
-  gap: 0.25rem;
+  gap: 0;
 }
 
 .nav-link {
-  padding: 0.4rem 0.9rem;
-  border-radius: 8px;
-  font-size: 0.875rem;
+  position: relative;
+  padding: 0.4rem 0.85rem;
+  font-size: 0.82rem;
   font-weight: 450;
   color: var(--text-secondary);
-  transition: color 0.2s ease, background 0.2s ease;
   text-decoration: none;
+  transition: color 0.2s ease;
+  letter-spacing: 0.01em;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0.85rem;
+  right: 0.85rem;
+  height: 1px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .nav-link:hover,
 .nav-link.active {
   color: var(--text-primary);
-  background: var(--accent-glow);
 }
 
-.nav-link.active {
-  color: var(--accent-light);
+.nav-link.active::after,
+.nav-link:hover::after {
+  transform: scaleX(1);
 }
 
+/* ── Actions ── */
 .nav-actions {
   display: flex;
   align-items: center;
@@ -163,102 +216,99 @@ onUnmounted(() => window.removeEventListener('scroll', onScroll))
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 36px;
-  height: 36px;
-  border-radius: 8px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
   border: 1px solid var(--border);
   background: none;
   color: var(--text-secondary);
-  font-size: 0.9rem;
+  font-size: 0.85rem;
   cursor: pointer;
-  transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease, transform 0.15s ease;
+  transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
 }
 
 .btn-theme:hover {
   color: var(--text-primary);
-  border-color: var(--accent);
-  background: var(--accent-glow);
-}
-
-@media (hover: hover) {
-  .btn-theme:hover {
-    transform: rotate(15deg);
-  }
+  border-color: var(--text-muted);
+  background: var(--bg-secondary);
 }
 
 .btn-contact {
   display: flex;
   align-items: center;
-  gap: 0.4rem;
+  gap: 0.35rem;
   padding: 0.45rem 1rem;
-  border-radius: 8px;
-  font-size: 0.875rem;
-  font-weight: 500;
-  background: var(--accent);
-  color: #fff;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  background: var(--text-primary);
+  color: var(--bg-primary);
   border: none;
   cursor: pointer;
   text-decoration: none;
-  transition: background 0.2s ease, transform 0.15s ease;
+  transition: opacity 0.2s ease, transform 0.15s ease;
 }
 
 .btn-contact:hover {
-  background: var(--accent-light);
+  opacity: 0.85;
   transform: translateY(-1px);
 }
 
 .btn-contact .pi {
-  font-size: 0.8rem;
+  font-size: 0.7rem;
 }
 
+/* ── Burger ── */
 .burger {
   display: none;
   flex-direction: column;
   justify-content: center;
   gap: 5px;
-  width: 36px;
-  height: 36px;
-  padding: 6px;
+  width: 34px;
+  height: 34px;
+  padding: 7px;
   background: none;
   border: 1px solid var(--border);
-  border-radius: 8px;
+  border-radius: 6px;
   cursor: pointer;
 }
 
 .burger span {
   display: block;
-  height: 1.5px;
+  height: 1px;
   background: var(--text-secondary);
-  border-radius: 2px;
+  border-radius: 1px;
   transition: transform 0.25s ease, opacity 0.25s ease;
 }
 
-.burger.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+.burger.open span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
 .burger.open span:nth-child(2) { opacity: 0; }
-.burger.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+.burger.open span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
 
+/* ── Mobile nav ── */
 .nav-mobile {
   display: none;
   flex-direction: column;
   padding: 0;
-  gap: 0.25rem;
   background: var(--bg-header-solid);
-  backdrop-filter: blur(16px);
   border-bottom: 1px solid transparent;
   max-height: 0;
   overflow: hidden;
-  transition: max-height 0.3s ease, padding 0.3s ease, border-color 0.3s ease;
+  transition: max-height 0.35s ease, padding 0.35s ease, border-color 0.35s ease;
 }
 
 .nav-mobile.open {
   max-height: 400px;
-  padding: 0.75rem 1.25rem 1.25rem;
+  padding: 1rem 0;
   border-bottom-color: var(--border-subtle);
 }
 
 .nav-mobile-link {
-  padding: 0.6rem 0.75rem;
-  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.7rem 1.5rem;
   font-size: 0.9rem;
   color: var(--text-secondary);
   text-decoration: none;
@@ -267,10 +317,19 @@ onUnmounted(() => window.removeEventListener('scroll', onScroll))
 
 .nav-mobile-link:hover {
   color: var(--text-primary);
-  background: rgba(255, 255, 255, 0.05);
+  background: var(--bg-secondary);
 }
 
-@media (max-width: 768px) {
+.nav-mobile-num {
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--accent);
+  letter-spacing: 0.06em;
+  min-width: 24px;
+}
+
+/* ── Responsive ── */
+@media (max-width: 820px) {
   .nav-desktop {
     display: none;
   }
@@ -285,8 +344,8 @@ onUnmounted(() => window.removeEventListener('scroll', onScroll))
 }
 
 @media (max-width: 480px) {
-  .header-inner {
-    padding: 0 1.25rem;
+  .logo-name {
+    display: none;
   }
 
   .btn-contact span {
@@ -294,14 +353,13 @@ onUnmounted(() => window.removeEventListener('scroll', onScroll))
   }
 
   .btn-contact {
-    padding: 0.5rem 0.65rem;
-    min-width: 36px;
+    padding: 0.5rem 0.6rem;
+    min-width: 34px;
     justify-content: center;
   }
 
   .btn-contact .pi {
-    font-size: 0.95rem;
-    margin: 0;
+    font-size: 0.85rem;
   }
 }
 </style>

@@ -8,39 +8,41 @@
 
 :root,
 html.dark {
-  --bg-primary: #0a0a0f;
-  --bg-secondary: #111118;
-  --bg-card: #16161f;
-  --bg-card-hover: #1c1c28;
-  --bg-header: rgba(10, 10, 15, 0.85);
-  --bg-header-solid: rgba(10, 10, 15, 0.97);
-  --border: #2a2a3a;
-  --border-subtle: #1e1e2e;
-  --text-primary: #e8e8f0;
-  --text-secondary: #9090b0;
-  --text-muted: #5a5a7a;
-  --accent: #7c6af7;
+  --bg-primary: #09090f;
+  --bg-secondary: #0f0f18;
+  --bg-card: #111119;
+  --bg-card-hover: #16161f;
+  --bg-header: rgba(9, 9, 15, 0.85);
+  --bg-header-solid: rgba(9, 9, 15, 0.97);
+  --border: #1f1f2e;
+  --border-subtle: #171724;
+  --text-primary: #ededf5;
+  --text-secondary: #8888aa;
+  --text-muted: #44445e;
+  --accent: #7b6cf6;
   --accent-light: #9d8fff;
-  --accent-glow: rgba(124, 106, 247, 0.15);
-  --section-gap: 8rem;
+  --accent-glow: rgba(123, 108, 246, 0.12);
+  --section-gap: 9rem;
+  --rule-color: rgba(255, 255, 255, 0.06);
 }
 
 html.light {
-  --bg-primary: #f8f8fc;
-  --bg-secondary: #f0f0f8;
-  --bg-card: #ffffff;
-  --bg-card-hover: #f4f4fc;
-  --bg-header: rgba(248, 248, 252, 0.85);
-  --bg-header-solid: rgba(248, 248, 252, 0.97);
-  --border: #d8d8e8;
-  --border-subtle: #e8e8f4;
-  --text-primary: #1a1a2e;
-  --text-secondary: #5a5a7a;
-  --text-muted: #9090b0;
+  --bg-primary: #ffffff;
+  --bg-secondary: #f6f6fb;
+  --bg-card: #f9f9fd;
+  --bg-card-hover: #f2f2fa;
+  --bg-header: rgba(255, 255, 255, 0.88);
+  --bg-header-solid: rgba(255, 255, 255, 0.98);
+  --border: #e4e4f0;
+  --border-subtle: #ededf8;
+  --text-primary: #0b0b18;
+  --text-secondary: #55557a;
+  --text-muted: #aaaacc;
   --accent: #6c5ce7;
-  --accent-light: #7c6af7;
-  --accent-glow: rgba(108, 92, 231, 0.12);
-  --section-gap: 8rem;
+  --accent-light: #7b6cf6;
+  --accent-glow: rgba(108, 92, 231, 0.1);
+  --section-gap: 9rem;
+  --rule-color: rgba(0, 0, 0, 0.06);
 }
 
 html {
@@ -63,7 +65,7 @@ body {
 }
 
 ::-webkit-scrollbar {
-  width: 6px;
+  width: 4px;
 }
 
 ::-webkit-scrollbar-track {
@@ -72,7 +74,7 @@ body {
 
 ::-webkit-scrollbar-thumb {
   background: var(--border);
-  border-radius: 3px;
+  border-radius: 2px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
@@ -94,69 +96,111 @@ section {
 }
 
 .container {
-  max-width: 900px;
+  max-width: 1100px;
   margin: 0 auto;
-  padding: 0 2rem;
+  padding: 0 2.5rem;
 }
 
 /* ── Responsive globals ── */
 @media (max-width: 768px) {
   :root {
-    --section-gap: 5rem;
+    --section-gap: 6rem;
   }
 
   .container {
-    padding: 0 1.25rem;
-  }
-
-  .section-title {
-    margin-bottom: 2rem;
+    padding: 0 1.5rem;
   }
 }
 
 @media (max-width: 480px) {
   :root {
-    --section-gap: 4rem;
+    --section-gap: 4.5rem;
+  }
+
+  .container {
+    padding: 0 1.25rem;
   }
 }
 
+/* ── Section header pattern ── */
+.section-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.section-number {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-family: 'Inter', monospace;
+}
+
+.section-rule {
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+  max-width: 60px;
+}
+
 .section-label {
-  font-size: 0.75rem;
+  font-size: 0.7rem;
   font-weight: 600;
   letter-spacing: 0.15em;
   text-transform: uppercase;
-  color: var(--accent);
-  margin-bottom: 1rem;
+  color: var(--text-muted);
 }
 
 .section-title {
-  font-size: clamp(1.75rem, 3vw, 2.5rem);
-  font-weight: 700;
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  font-weight: 400;
   color: var(--text-primary);
   margin-bottom: 3rem;
+  /* suffisant pour que les descenders italic ne soient pas rognés */
   line-height: 1.2;
+  letter-spacing: -0.02em;
+  /* padding sous la dernière ligne pour les descenders */
+  padding-bottom: 0.1em;
 }
 
+.section-title em {
+  font-style: italic;
+  color: var(--accent-light);
+}
+
+/* ── Tag ── */
 .tag {
   display: inline-flex;
   align-items: center;
-  padding: 0.25rem 0.75rem;
-  border-radius: 999px;
-  font-size: 0.7rem;
+  padding: 0.2rem 0.6rem;
+  border-radius: 4px;
+  font-size: 0.68rem;
   font-weight: 500;
-  letter-spacing: 0.05em;
-  background: rgba(124, 106, 247, 0.1);
+  letter-spacing: 0.04em;
+  background: var(--accent-glow);
   color: var(--accent-light);
-  border: 1px solid rgba(124, 106, 247, 0.2);
+  border: 1px solid rgba(123, 108, 246, 0.18);
 }
 
+/* ── Fade up ── */
 .fade-up {
   opacity: 0;
-  transform: translateY(24px);
-  transition: opacity 0.6s ease, transform 0.6s ease;
+  transform: translateY(20px);
+  transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .fade-up.visible {
   opacity: 1;
   transform: translateY(0);
+}
+
+/* ── Horizontal rule divider ── */
+hr.section-divider {
+  border: none;
+  border-top: 1px solid var(--border-subtle);
+  margin: 0;
 }

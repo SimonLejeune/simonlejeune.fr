@@ -1,55 +1,46 @@
 <template>
   <section id="projects">
     <div class="container">
-      <p class="section-label">Réalisations</p>
-      <h2 class="section-title">Mes projets</h2>
+      <div class="section-eyebrow">
+        <span class="section-number">02</span>
+        <span class="section-rule" />
+        <span class="section-label">Réalisations</span>
+      </div>
+      <h2 class="section-title">Mes <em>projets</em></h2>
 
-      <div class="projects-grid">
-        <article
+      <div class="projects-list">
+        <a
           v-for="(project, i) in projects"
           :key="project.title"
-          class="project-card fade-up"
+          :href="project.url ?? project.github ?? '#'"
+          :target="project.url || project.github ? '_blank' : undefined"
+          rel="noopener"
+          class="project-item fade-up"
           :style="{ transitionDelay: `${i * 80}ms` }"
+          :aria-label="`${project.title} — ${project.type}`"
         >
-          <div class="card-header">
-            <div class="card-icon">
-              <i :class="project.icon" />
+          <div class="project-num">{{ String(i + 1).padStart(2, '0') }}</div>
+
+          <div class="project-main">
+            <div class="project-head">
+              <span class="project-type">{{ project.type }}</span>
+              <h3 class="project-title">{{ project.title }}</h3>
+              <p class="project-desc">{{ project.description }}</p>
             </div>
-            <div class="card-links">
-              <a
-                v-if="project.github"
-                :href="project.github"
-                target="_blank"
-                rel="noopener"
-                class="card-link"
-                title="Code source"
-              >
-                <i class="pi pi-github" />
-              </a>
-              <a
-                v-if="project.url"
-                :href="project.url"
-                target="_blank"
-                rel="noopener"
-                class="card-link"
-                title="Voir le site"
-              >
-                <i class="pi pi-external-link" />
-              </a>
+            <div class="project-tags">
+              <span v-for="tag in project.tags" :key="tag" class="tag">{{ tag }}</span>
             </div>
           </div>
 
-          <div class="card-badge" v-if="project.type">{{ project.type }}</div>
-
-          <h3 class="card-title">{{ project.title }}</h3>
-          <p class="card-desc">{{ project.description }}</p>
-
-          <div class="card-tags">
-            <span v-for="tag in project.tags" :key="tag" class="tag">{{
-              tag
-            }}</span>
+          <div class="project-links">
+            <span v-if="project.github" class="project-link-icon" title="Code source">
+              <i class="pi pi-github" />
+            </span>
+            <span v-if="project.url" class="project-link-icon" title="Voir le site">
+              <i class="pi pi-arrow-up-right" />
+            </span>
           </div>
-        </article>
+        </a>
       </div>
 
       <div class="projects-footer fade-up">
@@ -57,10 +48,11 @@
           href="https://github.com/simonlejeune"
           target="_blank"
           rel="noopener"
-          class="cta-secondary"
+          class="github-link"
         >
           <i class="pi pi-github" />
-          Voir plus sur GitHub
+          <span>Voir plus sur GitHub</span>
+          <i class="pi pi-arrow-up-right" />
         </a>
       </div>
     </div>
@@ -68,208 +60,223 @@
 </template>
 
 <script setup lang="ts">
-import { onMounted } from "vue";
+import { onMounted } from 'vue'
 
 const projects = [
   {
-    title: "De gauche ou de droite",
+    title: 'De gauche ou de droite',
     description:
-      "Application web pour débattre et voter si un sujet est plutôt de gauche ou de droite.",
-    icon: "pi pi-envelope",
-    type: "Projet perso",
-    tags: ["Vue.js", "Node.js", "TypeScript", "Vite"],
-    // github: "https://github.com/SimonLejeune/de-gauche-ou-de-droite",
-    url: "https://degaucheoudedroite.simonlejeune.fr/",
+      'Application web pour débattre et voter si un sujet est plutôt de gauche ou de droite.',
+    icon: 'pi pi-envelope',
+    type: 'Projet perso',
+    tags: ['Vue.js', 'Node.js', 'TypeScript', 'Vite'],
+    url: 'https://degaucheoudedroite.simonlejeune.fr/',
   },
   {
-    title: "Pokédex",
+    title: 'Pokédex',
     description:
-      "Application web de Pokédex permettant de consulter tous les Pokémon, leurs stats, types et évolutions. Données récupérées depuis la PokéAPI, interface fluide et réactive construite avec Vue.js.",
-    icon: "pi pi-star",
-    type: "Projet perso",
-    tags: ["Vue.js", "PokéAPI", "TypeScript", "Vite"],
-    github: "https://github.com/SimonLejeune",
-    url: "https://pokepedia.simonlejeune.fr",
+      'Application web de Pokédex permettant de consulter tous les Pokémon, leurs stats, types et évolutions. Données récupérées depuis la PokéAPI.',
+    icon: 'pi pi-star',
+    type: 'Projet perso',
+    tags: ['Vue.js', 'PokéAPI', 'TypeScript', 'Vite'],
+    github: 'https://github.com/SimonLejeune',
+    url: 'https://pokepedia.simonlejeune.fr',
   },
   {
-    title: "simonlejeune.fr",
+    title: 'simonlejeune.fr',
     description:
-      "Mon portfolio personnel — le site que vous consultez en ce moment. Single page app construite avec Vue 3, TypeScript et PrimeVue (thème Aura), déployée sur simonlejeune.fr.",
-    icon: "pi pi-user",
-    type: "Portfolio",
-    tags: ["Vue.js", "TypeScript", "PrimeVue", "Vite"],
-    github: "https://github.com/SimonLejeune",
-    url: "https://simonlejeune.fr",
+      'Mon portfolio personnel — le site que vous consultez en ce moment. Single page app construite avec Vue 3, TypeScript et PrimeVue.',
+    icon: 'pi pi-user',
+    type: 'Portfolio',
+    tags: ['Vue.js', 'TypeScript', 'PrimeVue', 'Vite'],
+    github: 'https://github.com/SimonLejeune',
+    url: 'https://simonlejeune.fr',
   },
-];
+]
 
 onMounted(() => {
   const observer = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("visible");
-        }
-      });
+        if (entry.isIntersecting) entry.target.classList.add('visible')
+      })
     },
     { threshold: 0.1 },
-  );
-  document
-    .querySelectorAll("#projects .fade-up")
-    .forEach((el) => observer.observe(el));
-});
+  )
+  document.querySelectorAll('#projects .fade-up').forEach((el) => observer.observe(el))
+})
 </script>
 
 <style scoped>
-.projects-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 1.25rem;
-  margin-bottom: 3rem;
-}
-
-.project-card {
-  background: var(--bg-card);
-  border: 1px solid var(--border-subtle);
-  border-radius: 14px;
-  padding: 1.75rem;
+/* ── Projects list ── */
+.projects-list {
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
-  transition:
-    border-color 0.25s ease,
-    transform 0.25s ease,
-    background 0.25s ease;
+  margin-bottom: 3rem;
+  border-top: 1px solid var(--border-subtle);
 }
 
-.project-card:hover {
-  border-color: rgba(124, 106, 247, 0.3);
-  background: var(--bg-card-hover);
-  transform: translateY(-3px);
+.project-item {
+  display: grid;
+  grid-template-columns: 56px 1fr auto;
+  gap: 2rem;
+  align-items: start;
+  padding: 2rem 0.75rem;
+  border-bottom: 1px solid var(--border-subtle);
+  text-decoration: none;
+  cursor: pointer;
+  border-radius: 6px;
+  transition: background 0.2s ease;
 }
 
-.card-header {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
+.project-item:hover {
+  background: var(--bg-secondary);
 }
 
-.card-icon {
-  width: 42px;
-  height: 42px;
-  border-radius: 10px;
-  background: var(--accent-glow);
-  border: 1px solid rgba(124, 106, 247, 0.2);
-  display: flex;
-  align-items: center;
-  justify-content: center;
+.project-item:hover .project-title {
   color: var(--accent-light);
-  font-size: 1.1rem;
 }
 
-.card-links {
-  display: flex;
-  gap: 0.5rem;
-}
-
-.card-link {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 32px;
-  height: 32px;
-  border-radius: 8px;
-  border: 1px solid var(--border);
-  color: var(--text-muted);
-  font-size: 0.85rem;
-  transition:
-    color 0.2s ease,
-    border-color 0.2s ease,
-    background 0.2s ease;
-}
-
-.card-link:hover {
+.project-item:hover .project-link-icon {
   color: var(--text-primary);
-  border-color: var(--accent);
-  background: var(--accent-glow);
+  border-color: var(--border);
 }
 
-.card-badge {
+/* ── Number ── */
+.project-num {
   font-size: 0.7rem;
   font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  letter-spacing: 0.1em;
   color: var(--text-muted);
+  padding-top: 0.3rem;
+  font-family: 'Inter', monospace;
 }
 
-.card-title {
-  font-size: 1.1rem;
-  font-weight: 700;
+/* ── Main content ── */
+.project-main {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.project-head {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.project-type {
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.project-title {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.6rem;
+  font-weight: 400;
   color: var(--text-primary);
-  line-height: 1.3;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  transition: color 0.2s ease;
 }
 
-.card-desc {
-  font-size: 0.875rem;
+.project-desc {
+  font-size: 0.9rem;
   color: var(--text-secondary);
   line-height: 1.65;
-  flex: 1;
+  max-width: 600px;
+  margin-top: 0.15rem;
 }
 
-.card-tags {
+.project-tags {
   display: flex;
   flex-wrap: wrap;
   gap: 0.4rem;
-  margin-top: 0.25rem;
 }
 
+/* ── Links column ── */
+.project-links {
+  display: flex;
+  gap: 0.4rem;
+  padding-top: 0.25rem;
+}
+
+.project-link-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 6px;
+  border: 1px solid var(--border-subtle);
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+/* ── Footer ── */
 .projects-footer {
-  text-align: center;
+  display: flex;
+  justify-content: center;
 }
 
-.cta-secondary {
+.github-link {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
   padding: 0.7rem 1.4rem;
-  border-radius: 10px;
+  border-radius: 6px;
   border: 1px solid var(--border);
   color: var(--text-secondary);
-  font-size: 0.875rem;
+  font-size: 0.85rem;
   font-weight: 500;
   text-decoration: none;
-  transition:
-    border-color 0.2s ease,
-    color 0.2s ease,
-    transform 0.15s ease;
+  transition: color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
 }
 
-.cta-secondary:hover {
-  border-color: var(--accent);
+.github-link:hover {
   color: var(--text-primary);
+  border-color: var(--text-muted);
   transform: translateY(-2px);
 }
 
+.github-link .pi:last-child {
+  font-size: 0.75rem;
+}
+
+/* ── Responsive ── */
 @media (max-width: 768px) {
-  .projects-grid {
-    grid-template-columns: 1fr;
+  .project-item {
+    grid-template-columns: 36px 1fr;
     gap: 1rem;
+    padding: 1.5rem 0.5rem;
   }
 
-  .project-card {
-    padding: 1.25rem;
+  .project-links {
+    display: none;
+  }
+
+  .project-title {
+    font-size: 1.3rem;
   }
 }
 
 @media (max-width: 480px) {
-  .projects-footer {
-    display: flex;
-    justify-content: center;
+  .project-num {
+    display: none;
   }
 
-  .cta-secondary {
-    width: 100%;
-    justify-content: center;
+  .project-item {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+    padding: 1.25rem 0;
+  }
+
+  .project-desc {
+    font-size: 0.85rem;
   }
 }
 </style>

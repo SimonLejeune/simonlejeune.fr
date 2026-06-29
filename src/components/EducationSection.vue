@@ -1,96 +1,81 @@
 <template>
   <section id="education">
     <div class="container">
-      <p class="section-label">Formations</p>
-      <h2 class="section-title">Parcours académique</h2>
+      <div class="section-eyebrow">
+        <span class="section-number">04</span>
+        <span class="section-rule" />
+        <span class="section-label">Formations</span>
+      </div>
+      <h2 class="section-title">Parcours <em>académique</em></h2>
 
       <!-- Diplôme principal -->
-      <div class="epitech-card fade-up">
-        <div class="epitech-left">
-          <div class="epitech-logo">
+      <div class="diploma-card fade-up">
+        <div class="diploma-left">
+          <div class="diploma-icon">
             <i class="pi pi-graduation-cap" />
           </div>
-          <div class="epitech-info">
-            <div class="epitech-badge">Bac+5</div>
-            <h3 class="epitech-title">
-              Expert en Technologies de l'Information
-            </h3>
-            <p class="epitech-school">
-              Epitech — European Institute of Technology · Lille
-            </p>
+          <div class="diploma-info">
+            <div class="diploma-badge">Bac+5</div>
+            <h3 class="diploma-title">Expert en Technologies de l'Information</h3>
+            <p class="diploma-school">Epitech — European Institute of Technology · Lille</p>
           </div>
         </div>
-        <div class="epitech-right">
-          <span class="epitech-years">2016 – 2021</span>
-          <span class="epitech-duration">5 ans</span>
+        <div class="diploma-right">
+          <span class="diploma-years">2016 – 2021</span>
+          <span class="diploma-duration">5 ans</span>
         </div>
-        <p class="epitech-desc">
-          À travers des projets concrets et une pédagogie par la pratique,
-          Epitech m'a permis d'acquérir une solide maîtrise du développement
-          logiciel. Autonomie, résolution de problèmes complexes, travail en
-          équipe et innovation technique sont au cœur de cette formation
-          d'excellence.
+        <p class="diploma-desc">
+          À travers des projets concrets et une pédagogie par la pratique, Epitech m'a permis
+          d'acquérir une solide maîtrise du développement logiciel. Autonomie, résolution de
+          problèmes complexes, travail en équipe et innovation technique sont au cœur de cette
+          formation d'excellence.
         </p>
       </div>
 
-      <!-- Année à l'étranger -->
-      <div class="exchange-card fade-up">
-        <div class="exchange-icon">
-          <i class="pi pi-globe" />
-        </div>
-        <div class="exchange-content">
+      <!-- Échange + stages layout -->
+      <div class="secondary-grid">
+        <!-- Année à l'étranger -->
+        <div class="exchange-card fade-up">
           <div class="exchange-header">
-            <div>
-              <div class="exchange-badge">Échange universitaire</div>
-              <h3 class="exchange-title">Année académique à l'étranger</h3>
-              <p class="exchange-school">
-                UQAR — Université du Québec à Rimouski · Lévis, Québec, Canada
-              </p>
-            </div>
-            <div class="exchange-period">
-              <span class="exchange-years">2019</span>
-              <span class="exchange-duration">1 an</span>
-            </div>
+            <div class="exchange-badge">Échange universitaire</div>
+            <span class="exchange-year">2019 — 1 an</span>
           </div>
+          <h3 class="exchange-title">Année académique à l'étranger</h3>
+          <p class="exchange-school">UQAR — Université du Québec à Rimouski · Lévis, Canada</p>
           <p class="exchange-desc">
-            Année académique passée au Québec dans le cadre du programme
-            d'échange Epitech. Une expérience enrichissante sur le plan humain
-            et technique, avec une immersion complète dans la culture
-            nord-américaine et un environnement académique anglophone.
+            Année académique passée au Québec dans le cadre du programme d'échange Epitech.
+            Immersion complète dans la culture nord-américaine et un environnement académique anglophone.
           </p>
         </div>
-      </div>
 
-      <!-- Stages -->
-      <div class="stages-header fade-up">
-        <span class="stages-label">Stages réalisés pendant la formation</span>
-      </div>
-
-      <div class="stages-grid">
-        <div
-          v-for="(stage, i) in stages"
-          :key="stage.company"
-          class="stage-card fade-up"
-          :style="{ transitionDelay: `${i * 80}ms` }"
-        >
-          <div class="stage-top">
-            <div class="stage-icon">
-              <i :class="stage.icon" />
-            </div>
-            <div class="stage-period">
-              <span class="stage-type">{{ stage.type }}</span>
-              <span class="stage-years">{{ stage.years }}</span>
-            </div>
+        <!-- Stages -->
+        <div class="stages-panel fade-up">
+          <div class="stages-header">
+            <span class="stages-label">Stages réalisés pendant la formation</span>
           </div>
-          <h4 class="stage-role">{{ stage.role }}</h4>
-          <p class="stage-company">{{ stage.company }} · {{ stage.city }}</p>
-          <p v-if="stage.description" class="stage-desc">
-            {{ stage.description }}
-          </p>
-          <div class="stage-tags">
-            <span v-for="tag in stage.tags" :key="tag" class="tag">{{
-              tag
-            }}</span>
+          <div class="stages-list">
+            <div
+              v-for="(stage, i) in stages"
+              :key="stage.company"
+              class="stage-item"
+              :style="{ transitionDelay: `${i * 60}ms` }"
+            >
+              <div class="stage-left">
+                <div class="stage-icon">
+                  <i :class="stage.icon" />
+                </div>
+                <div class="stage-info">
+                  <h4 class="stage-role">{{ stage.role }}</h4>
+                  <p class="stage-company">{{ stage.company }} · {{ stage.city }}</p>
+                </div>
+              </div>
+              <div class="stage-right">
+                <span class="stage-years">{{ stage.years }}</span>
+                <div class="stage-tags">
+                  <span v-for="tag in stage.tags" :key="tag" class="tag">{{ tag }}</span>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -99,154 +84,142 @@
 </template>
 
 <script setup lang="ts">
-import { onMounted } from "vue";
+import { onMounted } from 'vue'
 
 const stages = [
   {
     role: "Développeur d'applications mobiles",
-    company: "Niji",
-    city: "Lille",
-    type: "Stage",
-    years: "Mars – Août 2021",
-    icon: "pi pi-mobile",
-    description:
-      "Stage de fin d'études. Mission sur l'application Courses U de la Coopérative U, développée en Swift pour iOS.",
-    tags: ["Swift", "iOS", "Git", "GitLab", "JIRA"],
+    company: 'Niji',
+    city: 'Lille',
+    type: 'Stage',
+    years: 'Mars – Août 2021',
+    icon: 'pi pi-mobile',
+    description: 'Stage de fin d\'études. Mission sur l\'application Courses U de la Coopérative U, développée en Swift pour iOS.',
+    tags: ['Swift', 'iOS', 'Git'],
   },
   {
-    role: "Développeur iOS",
-    company: "Tymate",
-    city: "Lille",
-    type: "Stage",
-    years: "Avr. – Août 2019",
-    icon: "pi pi-server",
-    description:
-      "Développement d'applications mobiles, dont une application de centralisation de blogs et des solutions digitales pour Sergic.",
-    tags: ["Swift", "iOS", "Mobile"],
+    role: 'Développeur iOS',
+    company: 'Tymate',
+    city: 'Lille',
+    type: 'Stage',
+    years: 'Avr. – Août 2019',
+    icon: 'pi pi-server',
+    description: 'Développement d\'applications mobiles, dont une application de centralisation de blogs et des solutions digitales pour Sergic.',
+    tags: ['Swift', 'iOS', 'Mobile'],
   },
   {
-    role: "Développeur iOS",
-    company: "WAZAPP",
-    city: "Lille",
-    type: "Stage",
-    years: "Juil. – Déc. 2017",
-    icon: "pi pi-code",
-    description:
-      "Application de guidage à vélo pour la Métropole de Lille et plateforme de gestion de fichiers pour Naval Group.",
-    tags: ["Swift", "iOS", "Mobile"],
+    role: 'Développeur iOS',
+    company: 'WAZAPP',
+    city: 'Lille',
+    type: 'Stage',
+    years: 'Juil. – Déc. 2017',
+    icon: 'pi pi-code',
+    description: 'Application de guidage à vélo pour la Métropole de Lille et plateforme de gestion de fichiers pour Naval Group.',
+    tags: ['Swift', 'iOS', 'Mobile'],
   },
-];
+]
 
 onMounted(() => {
   const observer = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
-        if (entry.isIntersecting) entry.target.classList.add("visible");
-      });
+        if (entry.isIntersecting) entry.target.classList.add('visible')
+      })
     },
-    { threshold: 0.1 },
-  );
-  document
-    .querySelectorAll("#education .fade-up")
-    .forEach((el) => observer.observe(el));
-});
+    { threshold: 0.08 },
+  )
+  document.querySelectorAll('#education .fade-up').forEach((el) => observer.observe(el))
+})
 </script>
 
 <style scoped>
-/* ── Epitech card ── */
-.epitech-card {
+/* ── Diplôme principal ── */
+.diploma-card {
   display: grid;
   grid-template-columns: 1fr auto;
   grid-template-rows: auto auto;
-  gap: 0.75rem 1.5rem;
+  gap: 0.75rem 2rem;
   background: var(--bg-card);
-  border: 1px solid rgba(124, 106, 247, 0.25);
-  border-radius: 16px;
-  padding: 1.75rem;
-  margin-bottom: 2.5rem;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 2rem;
+  margin-bottom: 2rem;
   position: relative;
   overflow: hidden;
   transition: border-color 0.25s ease;
 }
 
-.epitech-card::before {
-  content: "";
+.diploma-card::before {
+  content: '';
   position: absolute;
   top: 0;
   left: 0;
-  right: 0;
-  height: 2px;
-  background: linear-gradient(
-    90deg,
-    var(--accent),
-    var(--accent-light),
-    transparent
-  );
-  border-radius: 16px 16px 0 0;
+  bottom: 0;
+  width: 3px;
+  background: var(--accent);
+  border-radius: 10px 0 0 10px;
 }
 
-.epitech-card:hover {
-  border-color: rgba(124, 106, 247, 0.45);
+.diploma-card:hover {
+  border-color: rgba(123, 108, 246, 0.3);
 }
 
-.epitech-left {
+.diploma-left {
   display: flex;
   align-items: flex-start;
-  gap: 1rem;
+  gap: 1.1rem;
   grid-column: 1;
   grid-row: 1;
 }
 
-.epitech-logo {
-  width: 48px;
-  height: 48px;
-  border-radius: 12px;
+.diploma-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 8px;
   background: var(--accent-glow);
-  border: 1px solid rgba(124, 106, 247, 0.3);
+  border: 1px solid rgba(123, 108, 246, 0.25);
   display: flex;
   align-items: center;
   justify-content: center;
   color: var(--accent-light);
-  font-size: 1.2rem;
+  font-size: 1.1rem;
   flex-shrink: 0;
 }
 
-.epitech-info {
+.diploma-info {
   display: flex;
   flex-direction: column;
-  gap: 0.25rem;
+  gap: 0.2rem;
 }
 
-.epitech-badge {
+.diploma-badge {
   display: inline-flex;
-  align-items: center;
-  padding: 0.15rem 0.6rem;
-  border-radius: 999px;
-  font-size: 0.68rem;
-  font-weight: 600;
-  letter-spacing: 0.06em;
+  padding: 0.1rem 0.5rem;
+  border-radius: 3px;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  background: rgba(124, 106, 247, 0.12);
+  background: var(--accent-glow);
   color: var(--accent-light);
-  border: 1px solid rgba(124, 106, 247, 0.2);
+  border: 1px solid rgba(123, 108, 246, 0.2);
   width: fit-content;
 }
 
-.epitech-title {
-  font-size: 1.05rem;
+.diploma-title {
+  font-size: 1rem;
   font-weight: 700;
   color: var(--text-primary);
   line-height: 1.3;
-  margin-top: 0.1rem;
 }
 
-.epitech-school {
-  font-size: 0.85rem;
+.diploma-school {
+  font-size: 0.82rem;
   color: var(--accent-light);
   font-weight: 500;
 }
 
-.epitech-right {
+.diploma-right {
   grid-column: 2;
   grid-row: 1;
   display: flex;
@@ -256,87 +229,70 @@ onMounted(() => {
   flex-shrink: 0;
 }
 
-.epitech-years {
+.diploma-years {
   font-size: 0.85rem;
   font-weight: 600;
   color: var(--text-secondary);
 }
 
-.epitech-duration {
-  font-size: 0.75rem;
+.diploma-duration {
+  font-size: 0.72rem;
   color: var(--text-muted);
 }
 
-.epitech-desc {
+.diploma-desc {
   grid-column: 1 / -1;
   grid-row: 2;
   font-size: 0.875rem;
   color: var(--text-secondary);
-  line-height: 1.7;
+  line-height: 1.75;
 }
 
-/* ── Échange universitaire ── */
-.exchange-card {
-  display: flex;
+/* ── Secondary grid ── */
+.secondary-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
   gap: 1.25rem;
+}
+
+/* ── Exchange card ── */
+.exchange-card {
   background: var(--bg-card);
   border: 1px solid var(--border-subtle);
-  border-radius: 14px;
+  border-radius: 10px;
   padding: 1.5rem;
-  margin-bottom: 2.5rem;
-  transition:
-    border-color 0.25s ease,
-    transform 0.25s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  transition: border-color 0.2s ease;
 }
 
 .exchange-card:hover {
-  border-color: rgba(124, 106, 247, 0.25);
-  transform: translateX(4px);
-}
-
-.exchange-icon {
-  width: 44px;
-  height: 44px;
-  border-radius: 10px;
-  background: var(--accent-glow);
-  border: 1px solid rgba(124, 106, 247, 0.2);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--accent-light);
-  font-size: 1.1rem;
-  flex-shrink: 0;
-}
-
-.exchange-content {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  gap: 0.6rem;
+  border-color: rgba(123, 108, 246, 0.25);
 }
 
 .exchange-header {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   justify-content: space-between;
-  gap: 1rem;
-  flex-wrap: wrap;
+  margin-bottom: 0.2rem;
 }
 
 .exchange-badge {
-  display: inline-flex;
-  align-items: center;
-  padding: 0.15rem 0.6rem;
-  border-radius: 999px;
-  font-size: 0.68rem;
-  font-weight: 600;
-  letter-spacing: 0.06em;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  background: rgba(74, 222, 128, 0.08);
   color: #4ade80;
+  padding: 0.1rem 0.45rem;
+  border-radius: 3px;
   border: 1px solid rgba(74, 222, 128, 0.2);
-  width: fit-content;
-  margin-bottom: 0.2rem;
+  background: rgba(74, 222, 128, 0.08);
+}
+
+.exchange-year {
+  font-size: 0.72rem;
+  color: var(--text-muted);
 }
 
 .exchange-title {
@@ -347,202 +303,181 @@ onMounted(() => {
 }
 
 .exchange-school {
-  font-size: 0.85rem;
+  font-size: 0.82rem;
   color: var(--accent-light);
   font-weight: 500;
-  margin-top: 0.15rem;
-}
-
-.exchange-period {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 0.1rem;
-  flex-shrink: 0;
-}
-
-.exchange-years {
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: var(--text-secondary);
-}
-
-.exchange-duration {
-  font-size: 0.75rem;
-  color: var(--text-muted);
 }
 
 .exchange-desc {
-  font-size: 0.875rem;
+  font-size: 0.82rem;
   color: var(--text-secondary);
-  line-height: 1.7;
+  line-height: 1.65;
+  margin-top: 0.25rem;
 }
 
-/* ── Stages ── */
+/* ── Stages panel ── */
+.stages-panel {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  /* pas d'overflow:hidden pour éviter de rogner les contenus */
+}
+
 .stages-header {
-  margin-bottom: 1.25rem;
+  padding: 0.85rem 1.25rem;
+  background: var(--bg-secondary);
+  border-bottom: 1px solid var(--border-subtle);
+  border-radius: 10px 10px 0 0;
 }
 
 .stages-label {
-  font-size: 0.75rem;
+  font-size: 0.68rem;
   font-weight: 600;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--text-muted);
 }
 
-.stages-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1rem;
-}
-
-.stage-card {
-  background: var(--bg-card);
-  border: 1px solid var(--border-subtle);
-  border-radius: 14px;
-  padding: 1.25rem;
+.stages-list {
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
-  transition:
-    border-color 0.25s ease,
-    transform 0.25s ease,
-    background 0.25s ease;
 }
 
-.stage-card:hover {
-  border-color: rgba(124, 106, 247, 0.25);
-  background: var(--bg-card-hover);
-  transform: translateY(-3px);
-}
-
-.stage-top {
+.stage-item {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 0.5rem;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid var(--border-subtle);
+  transition: background 0.2s ease;
+}
+
+.stage-item:last-child {
+  border-bottom: none;
+}
+
+.stage-item:hover {
+  background: var(--bg-card-hover);
+}
+
+.stage-left {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
 }
 
 .stage-icon {
-  width: 36px;
-  height: 36px;
-  border-radius: 9px;
+  width: 30px;
+  height: 30px;
+  border-radius: 6px;
   background: var(--accent-glow);
-  border: 1px solid rgba(124, 106, 247, 0.2);
+  border: 1px solid rgba(123, 108, 246, 0.2);
   display: flex;
   align-items: center;
   justify-content: center;
   color: var(--accent-light);
-  font-size: 0.9rem;
+  font-size: 0.75rem;
   flex-shrink: 0;
+  margin-top: 2px;
 }
 
-.stage-period {
+.stage-info {
   display: flex;
   flex-direction: column;
-  align-items: flex-end;
-  gap: 0.05rem;
-}
-
-.stage-type {
-  font-size: 0.68rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--text-muted);
-}
-
-.stage-years {
-  font-size: 0.75rem;
-  color: var(--text-muted);
+  gap: 0.1rem;
 }
 
 .stage-role {
-  font-size: 0.95rem;
-  font-weight: 700;
+  font-size: 0.85rem;
+  font-weight: 600;
   color: var(--text-primary);
   line-height: 1.3;
 }
 
 .stage-company {
-  font-size: 0.82rem;
+  font-size: 0.78rem;
   color: var(--accent-light);
   font-weight: 500;
 }
 
-.stage-desc {
-  font-size: 0.82rem;
-  color: var(--text-secondary);
-  line-height: 1.6;
-  flex: 1;
+.stage-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.4rem;
+  flex-shrink: 0;
+}
+
+.stage-years {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  white-space: nowrap;
 }
 
 .stage-tags {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.35rem;
-  margin-top: 0.25rem;
+  gap: 0.3rem;
+  justify-content: flex-end;
 }
 
 /* ── Responsive ── */
-@media (max-width: 768px) {
-  .exchange-card {
+@media (max-width: 900px) {
+  .secondary-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .diploma-card {
+    grid-template-columns: 1fr;
     padding: 1.25rem;
-    transform: none !important;
   }
 
-  .exchange-card:hover {
-    transform: none;
-  }
-
-  .exchange-header {
+  .diploma-left {
     flex-direction: column;
-    gap: 0.4rem;
+    gap: 0.75rem;
   }
 
-  .exchange-period {
-    flex-direction: row;
-    align-items: center;
-    gap: 0.5rem;
-  }
-
-  .epitech-card {
-    grid-template-columns: 1fr;
-    grid-template-rows: auto auto auto;
-    padding: 1.25rem;
-  }
-
-  .epitech-right {
+  .diploma-right {
     grid-column: 1;
-    grid-row: 2;
+    grid-row: auto;
     flex-direction: row;
     align-items: center;
     gap: 0.5rem;
   }
 
-  .epitech-desc {
-    grid-row: 3;
+  .diploma-desc {
+    grid-column: 1;
+    grid-row: auto;
   }
 
-  .stages-grid {
-    grid-template-columns: 1fr;
+  .stage-item {
+    flex-direction: column;
+    gap: 0.5rem;
   }
 
-  .stage-card:hover {
-    transform: none;
+  .stage-right {
+    align-items: flex-start;
+  }
+
+  .stage-tags {
+    justify-content: flex-start;
+  }
+
+  .stages-header {
+    border-radius: 10px 10px 0 0;
   }
 }
 
 @media (max-width: 480px) {
-  .epitech-left {
-    flex-direction: column;
-    gap: 0.75rem;
+  .exchange-card {
+    padding: 1.1rem;
   }
 
-  .exchange-card {
-    flex-direction: column;
-    gap: 0.75rem;
+  .diploma-card {
+    padding: 1rem;
   }
 }
 </style>

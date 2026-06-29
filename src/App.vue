@@ -11,13 +11,30 @@
     </main>
     <footer class="footer">
       <div class="container footer-inner">
-        <span class="footer-copy">© {{ new Date().getFullYear() }} Simon Lejeune</span>
-        <span class="footer-made">Made with <span class="heart">♥</span> from Lille by Simon</span>
+        <div class="footer-left">
+          <a href="#hero" class="footer-logo" @click.prevent="scrollTo('hero')">
+            <span class="footer-logo-mark">SL</span>
+          </a>
+          <span class="footer-copy">© {{ new Date().getFullYear() }} Simon Lejeune</span>
+        </div>
+        <span class="footer-made">Fait avec <span class="heart">♥</span> depuis Lille</span>
         <div class="footer-links">
-          <a href="https://github.com/simonlejeune" target="_blank" rel="noopener" aria-label="GitHub">
+          <a
+            href="https://github.com/simonlejeune"
+            target="_blank"
+            rel="noopener"
+            aria-label="GitHub"
+            class="footer-icon-link"
+          >
             <i class="pi pi-github" />
           </a>
-          <a href="https://www.linkedin.com/in/simon-lejeune/" target="_blank" rel="noopener" aria-label="LinkedIn">
+          <a
+            href="https://www.linkedin.com/in/simon-lejeune/"
+            target="_blank"
+            rel="noopener"
+            aria-label="LinkedIn"
+            class="footer-icon-link"
+          >
             <i class="pi pi-linkedin" />
           </a>
         </div>
@@ -34,6 +51,11 @@ import ProjectsSection from './components/ProjectsSection.vue'
 import ExperienceSection from './components/ExperienceSection.vue'
 import EducationSection from './components/EducationSection.vue'
 import ContactSection from './components/ContactSection.vue'
+
+function scrollTo(id: string) {
+  const el = document.getElementById(id)
+  if (el) window.scrollTo({ top: el.offsetTop - 80, behavior: 'smooth' })
+}
 </script>
 
 <style scoped>
@@ -47,25 +69,55 @@ main {
   flex: 1;
 }
 
+/* ── Footer ── */
 .footer {
   border-top: 1px solid var(--border-subtle);
-  padding: 2rem 0;
-  margin-top: 4rem;
+  padding: 1.75rem 0;
 }
 
 .footer-inner {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 1rem;
+}
+
+.footer-left {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.footer-logo {
+  text-decoration: none;
+}
+
+.footer-logo-mark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 5px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  transition: background 0.2s ease;
+}
+
+.footer-logo:hover .footer-logo-mark {
+  background: var(--accent-light);
 }
 
 .footer-copy {
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   color: var(--text-muted);
 }
 
 .footer-made {
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   color: var(--text-muted);
 }
 
@@ -85,17 +137,25 @@ main {
 
 .footer-links {
   display: flex;
-  gap: 1rem;
+  gap: 0.5rem;
 }
 
-.footer-links a {
+.footer-icon-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 6px;
+  border: 1px solid var(--border-subtle);
   color: var(--text-muted);
-  font-size: 1rem;
-  transition: color 0.2s ease;
+  font-size: 0.85rem;
+  transition: color 0.2s ease, border-color 0.2s ease;
 }
 
-.footer-links a:hover {
+.footer-icon-link:hover {
   color: var(--text-primary);
+  border-color: var(--border);
 }
 
 @media (max-width: 640px) {
@@ -104,12 +164,9 @@ main {
     gap: 0.75rem;
     text-align: center;
   }
-}
 
-@media (max-width: 480px) {
-  .footer {
-    padding: 1.5rem 0;
-    margin-top: 2rem;
+  .footer-made {
+    display: none;
   }
 }
 </style>
