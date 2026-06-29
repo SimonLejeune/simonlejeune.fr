@@ -1,54 +1,64 @@
 <template>
-  <section id="about">
+  <section id="about" class="about-section">
     <div class="container">
-      <p class="section-label">À propos</p>
+      <div class="section-eyebrow">À propos</div>
       <h2 class="section-title">Qui suis-je ?</h2>
 
-      <div class="about-layout">
-        <!-- Texte de présentation -->
-        <div class="about-intro fade-up">
-          <p>
-            Mon parcours dev a démarré sur <strong>mobile</strong> — d'abord
-            avec <strong>Swift</strong> sur iOS, puis
-            <strong>Flutter</strong> pour le cross-platform. Avec le temps j'ai
-            voulu élargir mon terrain de jeu et je me suis orienté vers le
-            <strong>frontend web avec Vue.js</strong>, qui est aujourd'hui ma
-            stack principale.
-          </p>
-          <p>
-            En parallèle je m'intéresse de plus en plus au
-            <strong>backend</strong> (Kotlin, Java, Spring Boot) et au
-            <strong>DevOps</strong> — parce que comprendre ce qu'il y a derrière
-            l'interface, ça change vraiment la façon de coder.
-          </p>
-          <p>
-            En dehors du travail, j'aime bidouiller. Dernièrement je me suis
-            lancé dans le
-            <strong>self-hosting</strong> et franchement j'adore ça — héberger
-            ses propres services, comprendre l'infra, garder le contrôle. Quand
-            quelque chose m'accroche, je suis dedans à fond jusqu'à en maîtriser
-            les rouages.
-          </p>
+      <!-- Bento grid principale -->
+      <div class="bento-grid">
+
+        <!-- Bio — grande carte gauche -->
+        <div class="bento-card bento-bio fade-up">
+          <div class="bento-card-inner">
+            <div class="bio-header">
+              <div class="bio-avatar">SL</div>
+              <div>
+                <p class="bio-name">Simon Lejeune</p>
+                <p class="bio-tagline">Dev mobile → frontend web</p>
+              </div>
+            </div>
+            <div class="bio-text">
+              <p>
+                Mon parcours a démarré sur <strong>mobile</strong> —
+                d'abord avec <strong>Swift</strong> sur iOS, puis
+                <strong>Flutter</strong> pour le cross-platform. Avec le temps
+                j'ai voulu élargir mon terrain de jeu et je me suis orienté vers le
+                <strong>frontend web avec Vue.js</strong>, qui est aujourd'hui ma
+                stack principale.
+              </p>
+              <p>
+                En parallèle je m'intéresse au <strong>backend</strong>
+                (Kotlin, Java, Spring Boot) et au <strong>DevOps</strong> — parce
+                que comprendre ce qu'il y a derrière l'interface, ça change vraiment
+                la façon de coder.
+              </p>
+              <p>
+                En dehors du travail, j'aime bidouiller.
+                <strong>Self-hosting</strong>, home lab, Raspberry Pi — si c'est
+                traficable, je teste.
+              </p>
+            </div>
+          </div>
         </div>
 
-        <!-- Skills par catégorie -->
-        <div class="skills-grid fade-up">
+        <!-- Skills grid — droite -->
+        <div class="bento-skills fade-up">
           <div
             v-for="category in skillCategories"
             :key="category.label"
-            class="skill-category"
+            class="bento-card skill-card"
           >
-            <div class="skill-cat-header">
-              <div class="skill-cat-icon">
+            <div class="skill-card-header">
+              <div class="skill-icon-wrap">
                 <i :class="category.icon" />
               </div>
-              <span class="skill-cat-label">{{ category.label }}</span>
+              <span class="skill-cat-name">{{ category.label }}</span>
             </div>
-            <div class="skill-tags">
+            <div class="skill-pills">
               <span
                 v-for="skill in category.skills"
                 :key="skill.name"
-                class="skill-tag"
+                class="skill-pill"
                 :class="skill.level"
               >
                 {{ skill.name }}
@@ -56,22 +66,19 @@
             </div>
           </div>
         </div>
-      </div>
 
-      <!-- Centres d'intérêt -->
-      <div class="interests fade-up">
+        <!-- Intérêts — ligne du bas -->
         <div
-          v-for="interest in interests"
+          v-for="(interest, i) in interests"
           :key="interest.label"
-          class="interest-item"
+          class="bento-card bento-interest fade-up"
+          :style="{ transitionDelay: `${i * 60}ms` }"
         >
-          <div class="interest-icon">
+          <div class="interest-icon-wrap">
             <i :class="interest.icon" />
           </div>
-          <div class="interest-info">
-            <span class="interest-label">{{ interest.label }}</span>
-            <span class="interest-desc">{{ interest.desc }}</span>
-          </div>
+          <p class="interest-title">{{ interest.label }}</p>
+          <p class="interest-desc">{{ interest.desc }}</p>
         </div>
       </div>
     </div>
@@ -79,145 +86,204 @@
 </template>
 
 <script setup lang="ts">
-import { onMounted } from "vue";
+import { onMounted } from 'vue'
 
 const skillCategories = [
   {
-    label: "Mobile",
-    icon: "pi pi-mobile",
+    label: 'Mobile',
+    icon: 'pi pi-mobile',
     skills: [
-      { name: "Flutter", level: "strong" },
-      { name: "Dart", level: "strong" },
-      { name: "Swift", level: "medium" },
-      { name: "iOS", level: "medium" },
+      { name: 'Flutter', level: 'strong' },
+      { name: 'Dart', level: 'strong' },
+      { name: 'Swift', level: 'medium' },
+      { name: 'iOS', level: 'medium' },
     ],
   },
   {
-    label: "Frontend",
-    icon: "pi pi-desktop",
+    label: 'Frontend',
+    icon: 'pi pi-desktop',
     skills: [
-      { name: "Vue.js", level: "strong" },
-      { name: "TypeScript", level: "strong" },
-      { name: "HTML / CSS", level: "strong" },
-      { name: "Vite", level: "medium" },
+      { name: 'Vue.js', level: 'strong' },
+      { name: 'TypeScript', level: 'strong' },
+      { name: 'HTML / CSS', level: 'strong' },
+      { name: 'Vite', level: 'medium' },
     ],
   },
   {
-    label: "Backend & Intérêts",
-    icon: "pi pi-server",
+    label: 'Backend & Intérêts',
+    icon: 'pi pi-server',
     skills: [
-      { name: "Kotlin", level: "learning" },
-      { name: "Java", level: "learning" },
-      { name: "Spring Boot", level: "learning" },
-      { name: "Node.js", level: "medium" },
+      { name: 'Kotlin', level: 'learning' },
+      { name: 'Java', level: 'learning' },
+      { name: 'Spring Boot', level: 'learning' },
+      { name: 'Node.js', level: 'medium' },
     ],
   },
   {
-    label: "Outils & DevOps",
-    icon: "pi pi-wrench",
+    label: 'Outils & DevOps',
+    icon: 'pi pi-wrench',
     skills: [
-      { name: "Git / GitHub", level: "strong" },
-      { name: "Docker", level: "medium" },
-      { name: "Self-hosting", level: "medium" },
-      { name: "CI/CD", level: "learning" },
+      { name: 'Git / GitHub', level: 'strong' },
+      { name: 'Docker', level: 'medium' },
+      { name: 'Self-hosting', level: 'medium' },
+      { name: 'CI/CD', level: 'learning' },
     ],
   },
-];
+]
 
 const interests = [
   {
-    icon: "pi pi-home",
-    label: "Self-hosting",
-    desc: "Héberger ses propres services, bidouiller son infra, garder le contrôle.",
+    icon: 'pi pi-home',
+    label: 'Self-hosting',
+    desc: 'Héberger ses propres services, bidouiller son infra, garder le contrôle.',
   },
   {
-    icon: "pi pi-star",
-    label: "Projets perso",
-    desc: "Des side projects pour explorer de nouvelles technos, souvent à fond.",
+    icon: 'pi pi-star',
+    label: 'Side projects',
+    desc: 'Des projets perso pour explorer de nouvelles technos, souvent à fond.',
   },
   {
-    icon: "pi pi-wrench",
-    label: "Bricolage tech",
-    desc: "Raspberry Pi, home lab, automatisation — si c'est bidouillable, je teste.",
+    icon: 'pi pi-wrench',
+    label: 'Bricolage tech',
+    desc: 'Raspberry Pi, home lab, automatisation — si c\'est bidouillable, je teste.',
   },
   {
-    icon: "pi pi-search",
-    label: "Veille techno",
-    desc: "Toujours à l'affût de nouvelles stacks, frameworks ou patterns.",
+    icon: 'pi pi-search',
+    label: 'Veille techno',
+    desc: 'Toujours à l\'affût de nouvelles stacks, frameworks ou patterns.',
   },
-];
+]
 
 onMounted(() => {
   const observer = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
-        if (entry.isIntersecting) entry.target.classList.add("visible");
-      });
+        if (entry.isIntersecting) entry.target.classList.add('visible')
+      })
     },
-    { threshold: 0.1 },
-  );
-  document
-    .querySelectorAll("#about .fade-up")
-    .forEach((el) => observer.observe(el));
-});
+    { threshold: 0.08 },
+  )
+  document.querySelectorAll('#about .fade-up').forEach((el) => observer.observe(el))
+})
 </script>
 
 <style scoped>
-.about-layout {
+/* ── Bento grid ── */
+.bento-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 3rem;
-  margin-bottom: 3rem;
-  align-items: start;
-}
-
-/* ── Intro ── */
-.about-intro {
-  display: flex;
-  flex-direction: column;
+  grid-template-columns: 1fr 1fr 1fr 1fr;
+  grid-template-rows: auto auto;
   gap: 1rem;
 }
 
-.about-intro p {
-  font-size: 0.925rem;
-  color: var(--text-secondary);
-  line-height: 1.8;
+/* Bio card: 2 cols left, full height */
+.bento-bio {
+  grid-column: 1 / 3;
+  grid-row: 1;
 }
 
-.about-intro strong {
+/* Skills: 2 cols right, 2x2 grid */
+.bento-skills {
+  grid-column: 3 / 5;
+  grid-row: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
+/* Interests: full bottom row, 4 cols */
+.bento-interest {
+  grid-row: 2;
+}
+
+/* ── Base card ── */
+.bento-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 18px;
+  padding: 1.5rem;
+  position: relative;
+  overflow: hidden;
+  transition: border-color 0.25s ease, transform 0.25s ease;
+}
+
+.bento-card:hover {
+  border-color: var(--border-bright);
+}
+
+/* ── Bio card ── */
+.bento-card-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  height: 100%;
+}
+
+.bio-header {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.bio-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--gradient-accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: #fff;
+  flex-shrink: 0;
+}
+
+.bio-name {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.bio-tagline {
+  font-size: 0.75rem;
+  color: var(--accent-light);
+  font-weight: 500;
+  margin-top: 0.1rem;
+}
+
+.bio-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.bio-text p {
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  line-height: 1.75;
+}
+
+.bio-text strong {
   color: var(--text-primary);
   font-weight: 600;
 }
 
-/* ── Skills ── */
-.skills-grid {
-  display: flex;
-  flex-direction: column;
-  gap: 1.25rem;
+/* ── Skill card ── */
+.skill-card {
+  padding: 1.1rem;
 }
 
-.skill-category {
-  background: var(--bg-card);
-  border: 1px solid var(--border-subtle);
-  border-radius: 12px;
-  padding: 1rem 1.1rem;
-  transition: border-color 0.2s ease;
-}
-
-.skill-category:hover {
-  border-color: rgba(124, 106, 247, 0.2);
-}
-
-.skill-cat-header {
+.skill-card-header {
   display: flex;
   align-items: center;
   gap: 0.5rem;
   margin-bottom: 0.75rem;
 }
 
-.skill-cat-icon {
-  width: 28px;
-  height: 28px;
+.skill-icon-wrap {
+  width: 26px;
+  height: 26px;
   border-radius: 7px;
   background: var(--accent-glow);
   border: 1px solid rgba(124, 106, 247, 0.2);
@@ -225,162 +291,131 @@ onMounted(() => {
   align-items: center;
   justify-content: center;
   color: var(--accent-light);
-  font-size: 0.75rem;
+  font-size: 0.7rem;
   flex-shrink: 0;
 }
 
-.skill-cat-label {
-  font-size: 0.78rem;
-  font-weight: 600;
+.skill-cat-name {
+  font-size: 0.72rem;
+  font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--text-secondary);
 }
 
-.skill-tags {
+.skill-pills {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.4rem;
+  gap: 0.35rem;
 }
 
-.skill-tag {
+.skill-pill {
   display: inline-flex;
   align-items: center;
-  padding: 0.2rem 0.65rem;
-  border-radius: 999px;
-  font-size: 0.72rem;
-  font-weight: 500;
-  letter-spacing: 0.03em;
-  transition: opacity 0.2s ease;
+  padding: 0.18rem 0.6rem;
+  border-radius: 6px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
 }
 
-/* Niveaux */
-.skill-tag.strong {
+.skill-pill.strong {
   background: rgba(124, 106, 247, 0.12);
   color: var(--accent-light);
-  border: 1px solid rgba(124, 106, 247, 0.25);
+  border: 1px solid rgba(124, 106, 247, 0.22);
 }
 
-.skill-tag.medium {
+.skill-pill.medium {
   background: rgba(99, 179, 237, 0.1);
   color: #90cdf4;
-  border: 1px solid rgba(99, 179, 237, 0.2);
+  border: 1px solid rgba(99, 179, 237, 0.18);
 }
 
-.skill-tag.learning {
-  background: rgba(246, 173, 85, 0.08);
-  color: #f6ad55;
-  border: 1px solid rgba(246, 173, 85, 0.18);
+.skill-pill.learning {
+  background: rgba(251, 146, 60, 0.1);
+  color: var(--accent-warm);
+  border: 1px solid rgba(251, 146, 60, 0.18);
 }
 
-/* ── Intérêts ── */
-.interests {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 1rem;
-}
-
-.interest-item {
+/* ── Interest cards ── */
+.bento-interest {
+  padding: 1.25rem;
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
-  background: var(--bg-card);
-  border: 1px solid var(--border-subtle);
-  border-radius: 12px;
-  padding: 1.1rem;
-  transition:
-    border-color 0.2s ease,
-    transform 0.2s ease;
+  gap: 0.65rem;
 }
 
-.interest-item:hover {
-  border-color: rgba(124, 106, 247, 0.2);
-  transform: translateY(-2px);
+.bento-interest:hover {
+  transform: translateY(-3px);
 }
 
-.interest-icon {
+.interest-icon-wrap {
   width: 36px;
   height: 36px;
   border-radius: 9px;
-  background: var(--accent-glow);
-  border: 1px solid rgba(124, 106, 247, 0.2);
+  background: var(--accent-warm-glow);
+  border: 1px solid rgba(251, 146, 60, 0.18);
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--accent-light);
-  font-size: 0.9rem;
+  color: var(--accent-warm);
+  font-size: 0.85rem;
 }
 
-.interest-info {
-  display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
-}
-
-.interest-label {
-  font-size: 0.875rem;
-  font-weight: 600;
+.interest-title {
+  font-size: 0.85rem;
+  font-weight: 700;
   color: var(--text-primary);
 }
 
 .interest-desc {
-  font-size: 0.78rem;
+  font-size: 0.75rem;
   color: var(--text-muted);
-  line-height: 1.5;
-}
-
-/* ── Légende niveaux ── */
-.legend {
-  display: flex;
-  align-items: center;
-  gap: 1.25rem;
-  margin-top: 0.5rem;
-}
-
-.legend-item {
-  display: flex;
-  align-items: center;
-  gap: 0.4rem;
-  font-size: 0.72rem;
-  color: var(--text-muted);
-}
-
-.legend-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-}
-
-.legend-dot.strong {
-  background: var(--accent-light);
-}
-.legend-dot.medium {
-  background: #90cdf4;
-}
-.legend-dot.learning {
-  background: #f6ad55;
+  line-height: 1.55;
 }
 
 /* ── Responsive ── */
 @media (max-width: 900px) {
-  .about-layout {
-    grid-template-columns: 1fr;
-    gap: 2rem;
+  .bento-grid {
+    grid-template-columns: 1fr 1fr;
   }
 
-  .interests {
-    grid-template-columns: repeat(2, 1fr);
+  .bento-bio {
+    grid-column: 1 / -1;
+  }
+
+  .bento-skills {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+
+  .bento-interest {
+    grid-row: 3;
   }
 }
 
-@media (max-width: 480px) {
-  .interests {
+@media (max-width: 600px) {
+  .bento-grid {
     grid-template-columns: 1fr 1fr;
     gap: 0.75rem;
   }
 
-  .interest-item:hover {
-    transform: none;
+  .bento-skills {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .bento-interest {
+    grid-row: auto;
+  }
+}
+
+@media (max-width: 420px) {
+  .bento-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .bento-skills {
+    grid-template-columns: 1fr;
   }
 }
 </style>

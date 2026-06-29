@@ -1,10 +1,9 @@
 <template>
   <section id="experience">
     <div class="container">
-      <p class="section-label">Parcours</p>
+      <div class="section-eyebrow">Parcours</div>
       <h2 class="section-title">Expériences</h2>
 
-      <!-- Expériences professionnelles -->
       <div class="timeline">
         <div
           v-for="(exp, i) in experiences"
@@ -12,84 +11,65 @@
           class="timeline-item fade-up"
           :style="{ transitionDelay: `${i * 100}ms` }"
         >
-          <div class="timeline-line">
-            <div class="timeline-dot" :class="{ current: exp.current }" />
+          <div class="tl-indicator">
+            <div class="tl-dot" :class="{ current: exp.current }" />
+            <div class="tl-line" />
           </div>
 
-          <div class="timeline-content">
+          <div class="tl-card">
             <div class="exp-header">
-              <div>
-                <h3 class="exp-title">{{ exp.role }}</h3>
-                <div class="exp-meta">
+              <div class="exp-header-left">
+                <div class="exp-company-row">
                   <span class="exp-company">{{ exp.company }}</span>
-                  <span class="exp-sep">·</span>
-                  <span class="exp-type">{{ exp.type }}</span>
+                  <span class="exp-type-chip">{{ exp.type }}</span>
+                  <span v-if="exp.current" class="exp-current-badge">En poste</span>
                 </div>
+                <h3 class="exp-role">{{ exp.role }}</h3>
               </div>
-              <div class="exp-right">
-                <div class="exp-period">
-                  <i class="pi pi-calendar" />
-                  {{ exp.period }}
-                </div>
-                <span v-if="exp.current" class="exp-current-badge"
-                  >En poste</span
-                >
+              <div class="exp-period-wrap">
+                <i class="pi pi-calendar" />
+                {{ exp.period }}
               </div>
             </div>
 
             <p v-if="exp.description" class="exp-desc">{{ exp.description }}</p>
 
-            <!-- Missions -->
             <div v-if="exp.missions?.length" class="exp-missions">
-              <div
-                v-for="mission in exp.missions"
-                :key="mission.client"
-                class="mission-item"
-              >
-                <div class="mission-dot" />
-                <div class="mission-body">
-                  <span class="mission-client">{{ mission.client }}</span>
-                  <span class="mission-desc">{{ mission.desc }}</span>
+              <div v-for="mission in exp.missions" :key="mission.client" class="mission-item">
+                <div class="mission-marker" />
+                <div>
+                  <p class="mission-client">{{ mission.client }}</p>
+                  <p class="mission-desc">{{ mission.desc }}</p>
                 </div>
               </div>
             </div>
 
-            <ul v-if="exp.highlights?.length" class="exp-highlights">
-              <li v-for="h in exp.highlights" :key="h">
-                <i class="pi pi-arrow-right" />
-                {{ h }}
-              </li>
-            </ul>
-
             <div class="exp-tags">
-              <span v-for="tag in exp.tags" :key="tag" class="tag">{{
-                tag
-              }}</span>
+              <span v-for="tag in exp.tags" :key="tag" class="tag">{{ tag }}</span>
             </div>
           </div>
         </div>
       </div>
 
       <!-- Vie associative -->
-      <div class="assoc-header fade-up">
-        <span class="assoc-label">Vie associative & extra</span>
-      </div>
-
-      <div class="assoc-grid">
-        <div
-          v-for="(item, i) in associatif"
-          :key="item.role"
-          class="assoc-card fade-up"
-          :style="{ transitionDelay: `${i * 80}ms` }"
-        >
-          <div class="assoc-icon">
-            <i :class="item.icon" />
-          </div>
-          <div class="assoc-content">
-            <h4 class="assoc-role">{{ item.role }}</h4>
-            <p class="assoc-org">{{ item.org }}</p>
-            <p class="assoc-period">{{ item.period }}</p>
-            <p v-if="item.desc" class="assoc-desc">{{ item.desc }}</p>
+      <div class="assoc-section fade-up">
+        <div class="assoc-eyebrow">Vie associative & extra</div>
+        <div class="assoc-grid">
+          <div
+            v-for="(item, i) in associatif"
+            :key="item.role"
+            class="assoc-card fade-up"
+            :style="{ transitionDelay: `${i * 80}ms` }"
+          >
+            <div class="assoc-icon-wrap">
+              <i :class="item.icon" />
+            </div>
+            <div class="assoc-body">
+              <p class="assoc-role">{{ item.role }}</p>
+              <p class="assoc-org">{{ item.org }}</p>
+              <p class="assoc-period">{{ item.period }}</p>
+              <p v-if="item.desc" class="assoc-desc">{{ item.desc }}</p>
+            </div>
           </div>
         </div>
       </div>
@@ -98,92 +78,77 @@
 </template>
 
 <script setup lang="ts">
-import { onMounted } from "vue";
+import { onMounted } from 'vue'
 
 const experiences = [
   {
-    role: "Développeur d'applications mobiles",
-    company: "Niji",
-    type: "CDI",
-    period: "Sept. 2021 – aujourd'hui",
+    role: 'Développeur d\'applications mobiles',
+    company: 'Niji',
+    type: 'CDI',
+    period: 'Sept. 2021 – aujourd\'hui',
     current: true,
     description:
-      "ESN spécialisée en transformation digitale. Intervenant sur des missions clients variées en développement mobile (Flutter, Swift) et web.",
+      'ESN spécialisée en transformation digitale. Intervenant sur des missions clients variées en développement mobile (Flutter, Swift) et web.',
     missions: [
       {
-        client: "ADEO (Leroy Merlin, Bricoman…) — depuis févr. 2022",
-        desc: "Refonte complète de deux apps Flutter (demandes de stock et traitement), migration React → Vue.js pour la topologie des magasins, développement de routes BFF, participation au backend, contribution au Design System Flutter.",
+        client: 'ADEO (Leroy Merlin, Bricoman…) — depuis févr. 2022',
+        desc: 'Refonte complète de deux apps Flutter (demandes de stock et traitement), migration React → Vue.js pour la topologie des magasins, développement de routes BFF, participation au backend, contribution au Design System Flutter.',
       },
       {
-        client: "Coopérative U — application Courses U",
-        desc: "Maintenance et correction de bugs sur l'application iOS Swift, refonte complète du parcours de paiement.",
+        client: 'Coopérative U — application Courses U',
+        desc: 'Maintenance et correction de bugs sur l\'application iOS Swift, refonte complète du parcours de paiement.',
       },
     ],
-    highlights: [],
-    tags: [
-      "Flutter",
-      "Vue.js",
-      "Swift",
-      "iOS",
-      "BFF",
-      "Design System",
-      "Git",
-      "GitHub",
-      "JIRA",
-      "GitFlow",
-    ],
+    tags: ['Flutter', 'Vue.js', 'Swift', 'iOS', 'BFF', 'Design System', 'Git', 'GitHub', 'JIRA', 'GitFlow'],
   },
   {
-    role: "Développeur d'applications mobiles",
-    company: "Niji",
-    type: "Stage → CDI",
-    period: "Mars 2021 – aujourd'hui",
+    role: 'Développeur d\'applications mobiles',
+    company: 'Niji',
+    type: 'Stage → CDI',
+    period: 'Mars 2021 – aujourd\'hui',
     current: false,
     description:
-      "Stage de fin d'études chez Niji, converti en CDI à l'issue. Mission sur l'application Courses U de la Coopérative U en Swift iOS.",
+      'Stage de fin d\'études chez Niji, converti en CDI à l\'issue. Mission sur l\'application Courses U de la Coopérative U en Swift iOS.',
     missions: [],
-    highlights: [],
-    tags: ["Swift", "iOS", "Git", "GitLab", "JIRA"],
+    tags: ['Swift', 'iOS', 'Git', 'GitLab', 'JIRA'],
   },
-];
+]
 
 const associatif = [
   {
-    icon: "pi pi-users",
-    role: "Vice-président",
-    org: "Association E-mma · Epitech Lille",
-    period: "Avr. 2018 – Avr. 2019",
-    desc: "Association promouvant la mixité dans le numérique sur le campus Epitech Lille.",
+    icon: 'pi pi-users',
+    role: 'Vice-président',
+    org: 'Association E-mma · Epitech Lille',
+    period: 'Avr. 2018 – Avr. 2019',
+    desc: 'Association promouvant la mixité dans le numérique sur le campus Epitech Lille.',
   },
   {
-    icon: "pi pi-graduation-cap",
-    role: "Accompagnateur Développement",
-    org: "EPITECH Lille",
-    period: "Nov. 2018 – Mars 2019",
-    desc: "Animation d'ateliers de code, développement d'une plateforme e-learning, contact avec des lycées.",
+    icon: 'pi pi-graduation-cap',
+    role: 'Accompagnateur Développement',
+    org: 'EPITECH Lille',
+    period: 'Nov. 2018 – Mars 2019',
+    desc: 'Animation d\'ateliers de code, développement d\'une plateforme e-learning, contact avec des lycées.',
   },
   {
-    icon: "pi pi-map",
-    role: "Participant",
-    org: "4L Trophy",
-    period: "Févr. 2019",
-    desc: "Raid humanitaire étudiant à travers le Maroc au profit d'enfants défavorisés.",
+    icon: 'pi pi-map',
+    role: 'Participant',
+    org: '4L Trophy',
+    period: 'Févr. 2019',
+    desc: 'Raid humanitaire étudiant à travers le Maroc au profit d\'enfants défavorisés.',
   },
-];
+]
 
 onMounted(() => {
   const observer = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
-        if (entry.isIntersecting) entry.target.classList.add("visible");
-      });
+        if (entry.isIntersecting) entry.target.classList.add('visible')
+      })
     },
-    { threshold: 0.1 },
-  );
-  document
-    .querySelectorAll("#experience .fade-up")
-    .forEach((el) => observer.observe(el));
-});
+    { threshold: 0.08 },
+  )
+  document.querySelectorAll('#experience .fade-up').forEach((el) => observer.observe(el))
+})
 </script>
 
 <style scoped>
@@ -191,75 +156,65 @@ onMounted(() => {
 .timeline {
   display: flex;
   flex-direction: column;
-  gap: 0;
-  margin-bottom: 3rem;
+  margin-bottom: 4rem;
 }
 
 .timeline-item {
   display: grid;
-  grid-template-columns: 32px 1fr;
-  gap: 1.5rem;
-  padding-bottom: 3rem;
+  grid-template-columns: 24px 1fr;
+  gap: 1.75rem;
 }
 
-.timeline-item:last-child {
-  padding-bottom: 0;
-}
-
-.timeline-line {
+.tl-indicator {
   display: flex;
   flex-direction: column;
   align-items: center;
-  position: relative;
+  padding-top: 6px;
 }
 
-.timeline-dot {
-  width: 12px;
-  height: 12px;
+.tl-dot {
+  width: 13px;
+  height: 13px;
   border-radius: 50%;
   background: var(--accent);
-  border: 2px solid var(--bg-primary);
-  box-shadow: 0 0 0 3px rgba(124, 106, 247, 0.2);
+  border: 2.5px solid var(--bg-primary);
+  box-shadow: 0 0 0 3px rgba(124, 106, 247, 0.22);
   flex-shrink: 0;
-  margin-top: 5px;
   z-index: 1;
 }
 
-.timeline-dot.current {
-  background: #4ade80;
-  box-shadow:
-    0 0 0 3px rgba(74, 222, 128, 0.2),
-    0 0 10px rgba(74, 222, 128, 0.4);
+.tl-dot.current {
+  background: var(--accent-green);
+  box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.2), 0 0 12px rgba(74, 222, 128, 0.4);
 }
 
-.timeline-line::after {
-  content: "";
-  position: absolute;
-  top: 18px;
-  bottom: -3rem;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 1px;
-  background: var(--border-subtle);
+.tl-line {
+  flex: 1;
+  width: 1.5px;
+  background: linear-gradient(to bottom, var(--border-bright) 0%, transparent 100%);
+  margin-top: 6px;
+  margin-bottom: -1rem;
 }
 
-.timeline-item:last-child .timeline-line::after {
+.timeline-item:last-child .tl-line {
   display: none;
 }
 
-.timeline-content {
+/* ── Timeline card ── */
+.tl-card {
   background: var(--bg-card);
   border: 1px solid var(--border-subtle);
-  border-radius: 14px;
-  padding: 1.5rem;
+  border-radius: 18px;
+  padding: 1.5rem 1.75rem;
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
+  gap: 0.85rem;
+  margin-bottom: 1.25rem;
   transition: border-color 0.25s ease;
 }
 
-.timeline-content:hover {
-  border-color: rgba(124, 106, 247, 0.25);
+.tl-card:hover {
+  border-color: var(--border-bright);
 }
 
 .exp-header {
@@ -270,160 +225,143 @@ onMounted(() => {
   flex-wrap: wrap;
 }
 
-.exp-title {
-  font-size: 1.05rem;
-  font-weight: 700;
-  color: var(--text-primary);
-  line-height: 1.3;
+.exp-header-left {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
 }
 
-.exp-meta {
+.exp-company-row {
   display: flex;
   align-items: center;
-  gap: 0.4rem;
-  margin-top: 0.2rem;
-  font-size: 0.85rem;
-  color: var(--text-secondary);
+  gap: 0.5rem;
+  flex-wrap: wrap;
 }
 
 .exp-company {
-  font-weight: 500;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--text-secondary);
 }
 
-.exp-sep {
-  color: var(--text-muted);
-}
-
-.exp-type {
+.exp-type-chip {
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
   color: var(--accent-light);
-  font-size: 0.78rem;
-  font-weight: 500;
-}
-
-.exp-right {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 0.4rem;
-  flex-shrink: 0;
-}
-
-.exp-period {
-  display: flex;
-  align-items: center;
-  gap: 0.35rem;
-  font-size: 0.78rem;
-  color: var(--text-muted);
-  white-space: nowrap;
-}
-
-.exp-period .pi {
-  font-size: 0.75rem;
+  background: var(--accent-glow);
+  border: 1px solid rgba(124, 106, 247, 0.2);
+  padding: 0.15rem 0.5rem;
+  border-radius: 5px;
 }
 
 .exp-current-badge {
-  display: inline-flex;
-  align-items: center;
+  font-size: 0.65rem;
+  font-weight: 700;
   padding: 0.15rem 0.55rem;
   border-radius: 999px;
-  font-size: 0.68rem;
-  font-weight: 600;
   background: rgba(74, 222, 128, 0.1);
-  color: #4ade80;
+  color: var(--accent-green);
   border: 1px solid rgba(74, 222, 128, 0.25);
+}
+
+.exp-role {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -0.015em;
+  line-height: 1.25;
+}
+
+.exp-period-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.75rem;
+  color: var(--text-muted);
   white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.exp-period-wrap .pi {
+  font-size: 0.7rem;
 }
 
 .exp-desc {
   font-size: 0.875rem;
   color: var(--text-secondary);
-  line-height: 1.65;
+  line-height: 1.7;
 }
 
-/* ── Missions ── */
+/* Missions */
 .exp-missions {
   display: flex;
   flex-direction: column;
-  gap: 0.6rem;
-  padding: 0.75rem 0.85rem;
+  gap: 0.65rem;
   background: rgba(124, 106, 247, 0.04);
   border: 1px solid rgba(124, 106, 247, 0.1);
-  border-radius: 10px;
+  border-radius: 12px;
+  padding: 0.85rem 1rem;
 }
 
 .mission-item {
   display: flex;
+  gap: 0.65rem;
   align-items: flex-start;
-  gap: 0.6rem;
 }
 
-.mission-dot {
-  width: 6px;
-  height: 6px;
+.mission-marker {
+  width: 5px;
+  height: 5px;
   border-radius: 50%;
   background: var(--accent);
   flex-shrink: 0;
-  margin-top: 6px;
-}
-
-.mission-body {
-  display: flex;
-  flex-direction: column;
-  gap: 0.1rem;
+  margin-top: 7px;
 }
 
 .mission-client {
-  font-size: 0.82rem;
+  font-size: 0.8rem;
   font-weight: 600;
   color: var(--text-primary);
+  margin-bottom: 0.15rem;
 }
 
 .mission-desc {
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   color: var(--text-secondary);
-}
-
-/* ── Highlights ── */
-.exp-highlights {
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 0.4rem;
-}
-
-.exp-highlights li {
-  display: flex;
-  align-items: baseline;
-  gap: 0.5rem;
-  font-size: 0.85rem;
-  color: var(--text-secondary);
-}
-
-.exp-highlights .pi {
-  font-size: 0.65rem;
-  color: var(--accent);
-  flex-shrink: 0;
-  margin-top: 2px;
+  line-height: 1.55;
 }
 
 .exp-tags {
   display: flex;
   flex-wrap: wrap;
   gap: 0.4rem;
-  margin-top: 0.25rem;
 }
 
-/* ── Vie associative ── */
-.assoc-header {
-  margin-bottom: 1.25rem;
+/* ── Associatif ── */
+.assoc-section {
+  margin-top: 0;
 }
 
-.assoc-label {
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.1em;
+.assoc-eyebrow {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--text-muted);
+  margin-bottom: 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.assoc-eyebrow::before {
+  content: '';
+  display: block;
+  width: 16px;
+  height: 1px;
+  background: var(--border-bright);
 }
 
 .assoc-grid {
@@ -437,59 +375,56 @@ onMounted(() => {
   gap: 0.85rem;
   background: var(--bg-card);
   border: 1px solid var(--border-subtle);
-  border-radius: 12px;
+  border-radius: 16px;
   padding: 1.1rem;
-  transition:
-    border-color 0.2s ease,
-    transform 0.2s ease;
+  transition: border-color 0.2s ease, transform 0.2s ease;
 }
 
 .assoc-card:hover {
-  border-color: rgba(124, 106, 247, 0.2);
+  border-color: var(--border-bright);
   transform: translateY(-2px);
 }
 
-.assoc-icon {
+.assoc-icon-wrap {
   width: 34px;
   height: 34px;
-  border-radius: 8px;
-  background: var(--accent-glow);
-  border: 1px solid rgba(124, 106, 247, 0.2);
+  border-radius: 9px;
+  background: var(--accent-warm-glow);
+  border: 1px solid rgba(251, 146, 60, 0.18);
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--accent-light);
-  font-size: 0.85rem;
+  color: var(--accent-warm);
+  font-size: 0.8rem;
   flex-shrink: 0;
 }
 
-.assoc-content {
+.assoc-body {
   display: flex;
   flex-direction: column;
   gap: 0.15rem;
 }
 
 .assoc-role {
-  font-size: 0.875rem;
+  font-size: 0.85rem;
   font-weight: 700;
   color: var(--text-primary);
-  line-height: 1.3;
 }
 
 .assoc-org {
-  font-size: 0.78rem;
+  font-size: 0.75rem;
   color: var(--accent-light);
   font-weight: 500;
 }
 
 .assoc-period {
-  font-size: 0.72rem;
+  font-size: 0.68rem;
   color: var(--text-muted);
-  margin-bottom: 0.25rem;
+  margin-bottom: 0.2rem;
 }
 
 .assoc-desc {
-  font-size: 0.78rem;
+  font-size: 0.75rem;
   color: var(--text-secondary);
   line-height: 1.5;
 }
@@ -498,16 +433,15 @@ onMounted(() => {
 @media (max-width: 768px) {
   .timeline-item {
     grid-template-columns: 1fr;
-    gap: 0;
-    padding-bottom: 1.5rem;
   }
 
-  .timeline-line {
+  .tl-indicator {
     display: none;
   }
 
-  .timeline-content {
+  .tl-card {
     padding: 1.25rem;
+    margin-bottom: 0.75rem;
   }
 
   .assoc-grid {
@@ -522,18 +456,7 @@ onMounted(() => {
 @media (max-width: 480px) {
   .exp-header {
     flex-direction: column;
-    gap: 0.4rem;
-  }
-
-  .exp-right {
-    align-items: flex-start;
-    flex-direction: row;
-    flex-wrap: wrap;
     gap: 0.5rem;
-  }
-
-  .exp-period {
-    white-space: normal;
   }
 }
 </style>

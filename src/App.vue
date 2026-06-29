@@ -12,7 +12,7 @@
     <footer class="footer">
       <div class="container footer-inner">
         <span class="footer-copy">© {{ new Date().getFullYear() }} Simon Lejeune</span>
-        <span class="footer-made">Made with <span class="heart">♥</span> from Lille by Simon</span>
+        <span class="footer-made">Made with <span class="heart">♥</span> from Lille</span>
         <div class="footer-links">
           <a href="https://github.com/simonlejeune" target="_blank" rel="noopener" aria-label="GitHub">
             <i class="pi pi-github" />
@@ -59,13 +59,9 @@ main {
   justify-content: space-between;
 }
 
-.footer-copy {
-  font-size: 0.8rem;
-  color: var(--text-muted);
-}
-
+.footer-copy,
 .footer-made {
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   color: var(--text-muted);
 }
 
@@ -85,12 +81,12 @@ main {
 
 .footer-links {
   display: flex;
-  gap: 1rem;
+  gap: 0.85rem;
 }
 
 .footer-links a {
   color: var(--text-muted);
-  font-size: 1rem;
+  font-size: 0.95rem;
   transition: color 0.2s ease;
 }
 
@@ -103,13 +99,6 @@ main {
     flex-direction: column;
     gap: 0.75rem;
     text-align: center;
-  }
-}
-
-@media (max-width: 480px) {
-  .footer {
-    padding: 1.5rem 0;
-    margin-top: 2rem;
   }
 }
 </style>

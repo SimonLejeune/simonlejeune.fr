@@ -2,6 +2,7 @@
   <header :class="['header', { scrolled: isScrolled }]">
     <div class="header-inner container">
       <a href="#hero" class="logo" @click.prevent="scrollTo('hero')">
+        <div class="logo-mark">SL</div>
         <span class="logo-name">Simon Lejeune</span>
       </a>
 
@@ -18,7 +19,11 @@
       </nav>
 
       <div class="nav-actions">
-        <button class="btn-theme" @click="toggleTheme" :aria-label="isDark ? 'Passer en mode clair' : 'Passer en mode sombre'">
+        <button
+          class="btn-theme"
+          @click="toggleTheme"
+          :aria-label="isDark ? 'Passer en mode clair' : 'Passer en mode sombre'"
+        >
           <i :class="isDark ? 'pi pi-sun' : 'pi pi-moon'" />
         </button>
         <a href="#contact" class="btn-contact" @click.prevent="scrollTo('contact')">
@@ -101,8 +106,8 @@ onUnmounted(() => window.removeEventListener('scroll', onScroll))
 
 .header.scrolled {
   background: var(--bg-header);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
   border-bottom-color: var(--border-subtle);
 }
 
@@ -110,68 +115,92 @@ onUnmounted(() => window.removeEventListener('scroll', onScroll))
   display: flex;
   align-items: center;
   justify-content: space-between;
-  height: 72px;
+  height: 68px;
 }
 
+/* Logo */
 .logo {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.6rem;
   text-decoration: none;
 }
 
+.logo-mark {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: var(--gradient-accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.7rem;
+  font-weight: 800;
+  color: #fff;
+  letter-spacing: 0.02em;
+  flex-shrink: 0;
+}
+
 .logo-name {
-  font-size: 1rem;
+  font-size: 0.95rem;
   font-weight: 600;
   color: var(--text-primary);
   letter-spacing: -0.01em;
 }
 
+/* Nav desktop */
 .nav-desktop {
   display: flex;
   align-items: center;
-  gap: 0.25rem;
+  gap: 0.15rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 999px;
+  padding: 0.3rem;
 }
 
 .nav-link {
-  padding: 0.4rem 0.9rem;
-  border-radius: 8px;
-  font-size: 0.875rem;
-  font-weight: 450;
-  color: var(--text-secondary);
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--text-muted);
   transition: color 0.2s ease, background 0.2s ease;
   text-decoration: none;
+  white-space: nowrap;
 }
 
-.nav-link:hover,
+.nav-link:hover {
+  color: var(--text-primary);
+  background: var(--bg-card-hover);
+}
+
 .nav-link.active {
   color: var(--text-primary);
   background: var(--accent-glow);
-}
-
-.nav-link.active {
   color: var(--accent-light);
 }
 
+/* Actions */
 .nav-actions {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
+  gap: 0.6rem;
 }
 
 .btn-theme {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 36px;
-  height: 36px;
-  border-radius: 8px;
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
   border: 1px solid var(--border);
   background: none;
-  color: var(--text-secondary);
-  font-size: 0.9rem;
+  color: var(--text-muted);
+  font-size: 0.85rem;
   cursor: pointer;
-  transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease, transform 0.15s ease;
+  transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
 }
 
 .btn-theme:hover {
@@ -190,34 +219,36 @@ onUnmounted(() => window.removeEventListener('scroll', onScroll))
   display: flex;
   align-items: center;
   gap: 0.4rem;
-  padding: 0.45rem 1rem;
-  border-radius: 8px;
-  font-size: 0.875rem;
-  font-weight: 500;
-  background: var(--accent);
+  padding: 0.4rem 1rem;
+  border-radius: 9px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  background: var(--gradient-accent);
   color: #fff;
   border: none;
   cursor: pointer;
   text-decoration: none;
-  transition: background 0.2s ease, transform 0.15s ease;
+  box-shadow: 0 2px 12px rgba(124, 106, 247, 0.3);
+  transition: transform 0.15s ease, box-shadow 0.2s ease;
 }
 
 .btn-contact:hover {
-  background: var(--accent-light);
   transform: translateY(-1px);
+  box-shadow: 0 4px 20px rgba(124, 106, 247, 0.4);
 }
 
 .btn-contact .pi {
-  font-size: 0.8rem;
+  font-size: 0.75rem;
 }
 
+/* Burger */
 .burger {
   display: none;
   flex-direction: column;
   justify-content: center;
   gap: 5px;
-  width: 36px;
-  height: 36px;
+  width: 34px;
+  height: 34px;
   padding: 6px;
   background: none;
   border: 1px solid var(--border);
@@ -237,13 +268,14 @@ onUnmounted(() => window.removeEventListener('scroll', onScroll))
 .burger.open span:nth-child(2) { opacity: 0; }
 .burger.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
 
+/* Mobile nav */
 .nav-mobile {
   display: none;
   flex-direction: column;
   padding: 0;
-  gap: 0.25rem;
+  gap: 0.2rem;
   background: var(--bg-header-solid);
-  backdrop-filter: blur(16px);
+  backdrop-filter: blur(20px);
   border-bottom: 1px solid transparent;
   max-height: 0;
   overflow: hidden;
@@ -257,7 +289,7 @@ onUnmounted(() => window.removeEventListener('scroll', onScroll))
 }
 
 .nav-mobile-link {
-  padding: 0.6rem 0.75rem;
+  padding: 0.65rem 0.75rem;
   border-radius: 8px;
   font-size: 0.9rem;
   color: var(--text-secondary);
@@ -267,10 +299,10 @@ onUnmounted(() => window.removeEventListener('scroll', onScroll))
 
 .nav-mobile-link:hover {
   color: var(--text-primary);
-  background: rgba(255, 255, 255, 0.05);
+  background: var(--accent-glow);
 }
 
-@media (max-width: 768px) {
+@media (max-width: 900px) {
   .nav-desktop {
     display: none;
   }
@@ -285,8 +317,8 @@ onUnmounted(() => window.removeEventListener('scroll', onScroll))
 }
 
 @media (max-width: 480px) {
-  .header-inner {
-    padding: 0 1.25rem;
+  .logo-name {
+    display: none;
   }
 
   .btn-contact span {
@@ -295,7 +327,7 @@ onUnmounted(() => window.removeEventListener('scroll', onScroll))
 
   .btn-contact {
     padding: 0.5rem 0.65rem;
-    min-width: 36px;
+    min-width: 34px;
     justify-content: center;
   }
 
